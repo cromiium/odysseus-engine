@@ -1,0 +1,89 @@
+[gd_scene load_steps=3 format=3 uid="uid://c5725n7tt23yt"]
+
+[ext_resource type="Script" uid="uid://c4eyt6r5t2y87" path="res://Scripts/resource_hud.gd" id="1_r1c82"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fp06"]
+
+[node name="ResourceLabelContainer" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+script = ExtResource("1_r1c82")
+
+[node name="WoodLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/background = SubResource("StyleBoxFlat_2fp06")
+text = "Stone: X"
+horizontal_alignment = 2
+
+[node name="StoneLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/background = SubResource("StyleBoxFlat_2fp06")
+text = "Stone: X"
+horizontal_alignment = 2
+
+[node name="CoalLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Coal: X"
+horizontal_alignment = 2
+
+[node name="CopperOreLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Copper Ore: X"
+horizontal_alignment = 2
+
+[node name="TinOreLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Tin Ore: X"
+horizontal_alignment = 2
+
+[node name="DaeDroneLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Daedalus Drone: X"
+horizontal_alignment = 2
+
+[node name="FurnaceLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_styles/background = SubResource("StyleBoxFlat_2fp06")
+text = "Furnace: X"
+horizontal_alignment = 2
+
+[node name="FoundryLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Foundry: X"
+horizontal_alignment = 2
+
+[node name="TempleAthenaLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Temple of Athena: X"
+horizontal_alignment = 2

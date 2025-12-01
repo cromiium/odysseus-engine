@@ -1,0 +1,86 @@
+[gd_scene load_steps=4 format=3 uid="uid://cj8r0wh875rji"]
+
+[ext_resource type="PackedScene" uid="uid://dbvhwbgappma5" path="res://Scenes/ResourceRow.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://c5725n7tt23yt" path="res://Scenes/ResourceHUD.tscn" id="2_jjvhh"]
+[ext_resource type="Script" uid="uid://bdbxq5kweia2v" path="res://Scripts/menu_button.gd" id="3_8gbba"]
+
+[node name="main" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="ResourceLabelContainer" parent="CanvasLayer/VBoxContainer" instance=ExtResource("2_jjvhh")]
+layout_mode = 2
+
+[node name="ResourceButtonContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="WoodRow" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+layout_mode = 2
+resource_id = "wood"
+increment = 1
+cooldown = 0.25
+button_text = "Wood"
+
+[node name="WoodRow2" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+layout_mode = 2
+resource_id = "stone"
+increment = 1
+cooldown = 0.5
+button_text = "Stone"
+
+[node name="WoodRow3" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+layout_mode = 2
+resource_id = "coal"
+increment = 1
+cooldown = 1.0
+button_text = "Coal"
+
+[node name="WoodRow4" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+layout_mode = 2
+resource_id = "copper"
+increment = 1
+cooldown = 1.0
+button_text = "Copper"
+
+[node name="WoodRow5" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+layout_mode = 2
+resource_id = "tin"
+increment = 1
+cooldown = 1.0
+button_text = "Tin"
+
+[node name="MenuButtonContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="ResourcesMenuButton" type="Button" parent="CanvasLayer/VBoxContainer/MenuButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resources"
+script = ExtResource("3_8gbba")
+scene_requested = "uid://cj8r0wh875rji"
+
+[node name="StructuresMenuButton" type="Button" parent="CanvasLayer/VBoxContainer/MenuButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Structures"
+script = ExtResource("3_8gbba")
+scene_requested = "uid://cg718f4jtw52"
+
+[node name="SettingsMenuButton" type="Button" parent="CanvasLayer/VBoxContainer/MenuButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings"
+script = ExtResource("3_8gbba")
+scene_requested = "uid://s8xyyiidjv0i"

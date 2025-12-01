@@ -1,0 +1,131 @@
+[gd_scene load_steps=7 format=3 uid="uid://cg718f4jtw52"]
+
+[ext_resource type="Script" uid="uid://bdbxq5kweia2v" path="res://Scripts/menu_button.gd" id="1_k1aiq"]
+[ext_resource type="Script" uid="uid://b8o7psph7lone" path="res://Scripts/structures.gd" id="1_tpc7l"]
+[ext_resource type="PackedScene" uid="uid://c5725n7tt23yt" path="res://Scenes/ResourceHUD.tscn" id="2_ne8i6"]
+[ext_resource type="Script" uid="uid://cmkwvjmqt1fuc" path="res://Scripts/structure_button.gd" id="3_ne8i6"]
+[ext_resource type="PackedScene" uid="uid://c4pe2t664w412" path="res://Scenes/FurnaceRow.tscn" id="4_4n4it"]
+
+[sub_resource type="Theme" id="Theme_4n4it"]
+
+[node name="StructureMenu" type="Node2D"]
+script = ExtResource("1_tpc7l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="ResourceLabelContainer" parent="CanvasLayer/VBoxContainer" instance=ExtResource("2_ne8i6")]
+layout_mode = 2
+
+[node name="StructureButtonContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="DaedalusDroneButton" type="Button" parent="CanvasLayer/VBoxContainer/StructureButtonContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme = SubResource("Theme_4n4it")
+theme_override_font_sizes/font_size = 32
+text = "Daedalus Drone"
+script = ExtResource("3_ne8i6")
+structure_id = "daedalus_drone"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/VBoxContainer/StructureButtonContainer/DaedalusDroneButton"]
+one_shot = true
+
+[node name="CooldownOverlay" type="ColorRect" parent="CanvasLayer/VBoxContainer/StructureButtonContainer/DaedalusDroneButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.39215687)
+
+[node name="FurnaceRow" parent="CanvasLayer/VBoxContainer/StructureButtonContainer" instance=ExtResource("4_4n4it")]
+layout_mode = 2
+resource_id = "copper"
+increment = 1
+cooldown = 1.0
+button_text = "Copper"
+
+[node name="FoundryButton" type="Button" parent="CanvasLayer/VBoxContainer/StructureButtonContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme = SubResource("Theme_4n4it")
+theme_override_font_sizes/font_size = 32
+text = "Foundry"
+script = ExtResource("3_ne8i6")
+structure_id = "foundry"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/VBoxContainer/StructureButtonContainer/FoundryButton"]
+one_shot = true
+
+[node name="CooldownOverlay" type="ColorRect" parent="CanvasLayer/VBoxContainer/StructureButtonContainer/FoundryButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.39215687)
+
+[node name="TempleOfAthenaButton" type="Button" parent="CanvasLayer/VBoxContainer/StructureButtonContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme = SubResource("Theme_4n4it")
+theme_override_font_sizes/font_size = 32
+text = "Temple of Athena"
+script = ExtResource("3_ne8i6")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/VBoxContainer/StructureButtonContainer/TempleOfAthenaButton"]
+one_shot = true
+
+[node name="CooldownOverlay" type="ColorRect" parent="CanvasLayer/VBoxContainer/StructureButtonContainer/TempleOfAthenaButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.39215687)
+
+[node name="MenuButtonContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="ResourcesMenuButton" type="Button" parent="CanvasLayer/VBoxContainer/MenuButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resources"
+script = ExtResource("1_k1aiq")
+scene_requested = "uid://cj8r0wh875rji"
+
+[node name="StructuresMenuButton" type="Button" parent="CanvasLayer/VBoxContainer/MenuButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Structures"
+script = ExtResource("1_k1aiq")
+scene_requested = "uid://cg718f4jtw52"
+
+[node name="SettingsMenuButton" type="Button" parent="CanvasLayer/VBoxContainer/MenuButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings"
+script = ExtResource("1_k1aiq")
+scene_requested = "uid://s8xyyiidjv0i"

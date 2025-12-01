@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4pe2t664w412"]
+
+[ext_resource type="Script" uid="uid://cmkwvjmqt1fuc" path="res://Scripts/structure_button.gd" id="1_7v6mw"]
+[ext_resource type="Script" uid="uid://brfew3g5ta6ny" path="res://Scripts/furnace_row.gd" id="1_xl5ik"]
+[ext_resource type="Script" uid="uid://brge5xd0m8k64" path="res://Scripts/smelt_button.gd" id="3_6xmnl"]
+
+[sub_resource type="Theme" id="Theme_4n4it"]
+
+[node name="FurnaceRow" type="VBoxContainer"]
+script = ExtResource("1_xl5ik")
+
+[node name="FurnaceButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme = SubResource("Theme_4n4it")
+theme_override_font_sizes/font_size = 32
+text = "Furnace"
+script = ExtResource("1_7v6mw")
+structure_id = "furnace"
+
+[node name="Timer" type="Timer" parent="FurnaceButton"]
+one_shot = true
+
+[node name="CooldownOverlay" type="ColorRect" parent="FurnaceButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.39215687)
+
+[node name="FurnaceMenuContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="SmeltButton" type="Button" parent="FurnaceMenuContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+text = "Resource"
+autowrap_trim_flags = 0
+script = ExtResource("3_6xmnl")
+
+[node name="Timer" type="Timer" parent="FurnaceMenuContainer/SmeltButton"]
+
+[node name="CooldownOverlay" type="ColorRect" parent="FurnaceMenuContainer/SmeltButton"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -57.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.011764706, 0.011764706, 0.39215687)
