@@ -20,13 +20,13 @@ func _ready() -> void:
 
 	# Initialize with current values
 	for resource_id in GameManager.rawResources.keys():
-		var amount = GameManager.rawResources[resource_id]
+		var amount = GameManager.rawResources[resource_id]["amount"]
 		_on_resource_changed(resource_id, amount)
 	for resource_id in GameManager.refinedResources.keys():
-		var amount = GameManager.refinedResources[resource_id]
+		var amount = GameManager.refinedResources[resource_id]["amount"]
 		_on_resource_changed(resource_id, amount)
 	for structure_id in GameManager.structures.keys():
-		var amount = GameManager.structures[structure_id]
+		var amount = GameManager.structures[structure_id]["amount"]
 		_on_structure_changed(structure_id, amount)
 
 func _on_resource_changed(resource_id: String, new_amount: int) -> void:

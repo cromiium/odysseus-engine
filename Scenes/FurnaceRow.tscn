@@ -43,6 +43,7 @@ autowrap_trim_flags = 0
 script = ExtResource("3_6xmnl")
 
 [node name="Timer" type="Timer" parent="FurnaceMenuContainer/SmeltButton"]
+one_shot = true
 
 [node name="CooldownOverlay" type="ColorRect" parent="FurnaceMenuContainer/SmeltButton"]
 visible = false

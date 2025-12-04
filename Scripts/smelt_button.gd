@@ -22,6 +22,7 @@ func _on_pressed():
 	var started := GameManager.try_refine_resource(resource_id, "furnace", increment)
 	if !started:
 		return
+	
 	disabled = true
 	modulate = Color(0.6, 0.6, 0.6, 1.0)
 	cooldown_overlay.visible = true
@@ -42,6 +43,7 @@ func _process(delta: float) -> void:
 		cooldown_overlay.position = Vector2(size.x - width, 0)
 
 func _on_cooldown_over() -> void:
+	# Give the refined resource when cooldown finishes
 	GameManager.finish_refine_resource(resource_id, increment)
 	disabled = false
 	modulate = Color(1, 1, 1, 1)

@@ -21,6 +21,10 @@ func _ready() -> void:
 func _on_pressed():
 	if disabled:
 		return
+	
+	# Add the resource immediately when clicked
+	GameManager.add_resource(resource_id, increment)
+	
 	disabled = true
 	modulate = Color(0.6, 0.6, 0.6, 1.0)
 	cooldown_overlay.visible = true
@@ -41,7 +45,7 @@ func _process(delta: float) -> void:
 		cooldown_overlay.position = Vector2(size.x - width, 0)
 	
 func _on_cooldown_over() -> void:
-	GameManager.add_resource(resource_id, increment)
+	# Just re-enable the button, resource was already added on press
 	disabled = false
 	modulate = Color(1, 1, 1, 1)
 	cooldown_overlay.visible = false

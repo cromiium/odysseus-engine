@@ -2,6 +2,10 @@ extends Node
 
 func _ready() -> void:
 	load_game()
+	
+func _process(delta: float) -> void:
+	pass
+	
 
 const SAVE_PATH:String = "user://save.json"
 
@@ -10,25 +14,35 @@ var unlocks := {
 }
 
 var rawResources := {
-	"wood": 0,
-	"stone": 0,
-	"coal": 0,
-	"copper_ore": 0,
-	"tin_ore": 0,
+	"wood": {"amount": 0, "mining_time": 1.0},
+	"stone": {"amount": 0, "mining_time": 1.5},
+	"coal": {"amount": 0, "mining_time": 2.0},
+	"copper_ore": {"amount": 0, "mining_time": 2.5},
+	"tin_ore": {"amount": 0, "mining_time": 2.5},
 }
 
 var refinedResources:= {
-	"charcoal": 0,
-	"copper": 0,
-	"tin": 0,
+	"charcoal": {"amount": 0, "crafting_time": 2.0},
+	"copper": {"amount": 0, "crafting_time": 2.0},
+	"tin": {"amount": 0, "crafting_time": 2.0},
 }
 
 var structures:= {
-	"daedalus_drone": 0,
-	"furnace": 0,
-	"foundry": 0,
-	"temple_of_athena": 0
+	"daedalus_drone": {
+		"mining_speed": 0.25,
+		"amount": 0
+	},
+	"furnace": {
+		"amount": 0
+	},
+	"foundry": {
+		"amount": 0
+	},
+	"temple_of_athena": {
+		"amount": 0
+	}
 }
+
 
 var structure_recipes:= {
 	"daedalus_drone": {
@@ -77,8 +91,8 @@ signal unlock_changed(unlock:String, value:bool)
 
 func add_resource(resource_id: String, increment: int) -> void:
 	if rawResources.has(resource_id):
-		rawResources[resource_id] += increment
-		emit_signal("resource_changed", resource_id, rawResources[resource_id])
+		rawResources[resource_id]["amount"] += increment
+		emit_signal("resource_changed", resource_id, rawResources[resource_id]["amount"])
 	else:
 		push_warning("Resource not found: %s" % resource_id)
 		
@@ -96,14 +110,14 @@ func try_refine_resource(resource_id:String, structure:String, increment:int) ->
 	#Check Raw Resources
 	for raw_resource_id in recipe["raw"]:
 		var cost: int = recipe["raw"][raw_resource_id] * increment
-		var have: int = rawResources.get(raw_resource_id, 0)
+		var have: int = rawResources.get(raw_resource_id, {"amount": 0})["amount"]
 		if have < cost:
 			missing.append("%s (need %d more)" % [raw_resource_id, cost - have])
 
 	#Check Refined Resources
 	for refined_resource_id in recipe["refined"]:
 		var cost: int = recipe["refined"][refined_resource_id] * increment
-		var have: int = refinedResources.get(refined_resource_id, 0)
+		var have: int = refinedResources.get(refined_resource_id, {"amount": 0})["amount"]
 		if have < cost:
 			missing.append("%s (need %d more)" % [refined_resource_id, cost - have])
 
@@ -120,14 +134,14 @@ func try_refine_resource(resource_id:String, structure:String, increment:int) ->
 	#Spend Raw Resources
 	for raw_resource_id in recipe["raw"]:
 		var cost: int = recipe["raw"][raw_resource_id] * increment
-		rawResources[raw_resource_id] -= cost
-		emit_signal("resource_changed", raw_resource_id, rawResources[raw_resource_id])
+		rawResources[raw_resource_id]["amount"] -= cost
+		emit_signal("resource_changed", raw_resource_id, rawResources[raw_resource_id]["amount"])
 
 	#Spend Refined Resources
 	for refined_resource_id in recipe["refined"]:
 		var cost: int = recipe["refined"][refined_resource_id] * increment
-		refinedResources[resource_id] -= cost
-		emit_signal("resource_changed", refined_resource_id, refinedResources[refined_resource_id])
+		refinedResources[resource_id]["amount"] -= cost
+		emit_signal("resource_changed", refined_resource_id, refinedResources[refined_resource_id]["amount"])
 		
 	return true
 
@@ -136,8 +150,8 @@ func finish_refine_resource(resource_id: String, increment: int) -> void:
 		push_warning("Resource not found when finishing craft: %s" % resource_id)
 		return
 
-	refinedResources[resource_id] += increment
-	emit_signal("resource_changed", resource_id, refinedResources[resource_id])
+	refinedResources[resource_id]["amount"] += increment
+	emit_signal("resource_changed", resource_id, refinedResources[resource_id]["amount"])
 	
 
 func try_craft_structure(structure_id: String, increment: int) -> bool:
@@ -156,14 +170,14 @@ func try_craft_structure(structure_id: String, increment: int) -> bool:
 	#Check Raw Resources
 	for resource_id in recipe["raw"]:
 		var cost: int = recipe["raw"][resource_id] * increment
-		var have: int = rawResources.get(resource_id, 0)
+		var have: int = rawResources.get(resource_id, {"amount": 0})["amount"]
 		if have < cost:
 			missing.append("%s (need %d more)" % [resource_id, cost - have])
 
 	#Check Refined Resources
 	for resource_id in recipe["refined"]:
 		var cost: int = recipe["refined"][resource_id] * increment
-		var have: int = refinedResources.get(resource_id, 0)
+		var have: int = refinedResources.get(resource_id, {"amount": 0})["amount"]
 		if have < cost:
 			missing.append("%s (need %d more)" % [resource_id, cost - have])
 
@@ -180,14 +194,14 @@ func try_craft_structure(structure_id: String, increment: int) -> bool:
 	#Spend Raw Resources
 	for resource_id in recipe["raw"]:
 		var cost: int = recipe["raw"][resource_id] * increment
-		rawResources[resource_id] -= cost
-		emit_signal("resource_changed", resource_id, rawResources[resource_id])
+		rawResources[resource_id]["amount"] -= cost
+		emit_signal("resource_changed", resource_id, rawResources[resource_id]["amount"])
 
 	#Spend Refined Resources
 	for resource_id in recipe["refined"]:
 		var cost: int = recipe["refined"][resource_id] * increment
-		refinedResources[resource_id] -= cost
-		emit_signal("resource_changed", resource_id, refinedResources[resource_id])
+		refinedResources[resource_id]["amount"] -= cost
+		emit_signal("resource_changed", resource_id, refinedResources[resource_id]["amount"])
 		
 	return true
 	
@@ -196,7 +210,7 @@ func finish_structure_craft(structure_id: String, increment: int) -> void:
 		push_warning("Structure not found when finishing craft: %s" % structure_id)
 		return
 
-	structures[structure_id] += increment
+	structures[structure_id]["amount"] += increment
 	emit_signal("structure_changed", structure_id, structures[structure_id])
 	#Unlock Logic
 	if structure_id == "daedalus_drone" and structures["daedalus_drone"] > 0:
@@ -271,10 +285,10 @@ func load_game() -> void:
 func _notify_all_changed() -> void:
 	# Notify resource HUDs
 	for resource_id in rawResources.keys():
-		emit_signal("resource_changed", resource_id, rawResources[resource_id])
+		emit_signal("resource_changed", resource_id, rawResources[resource_id]["amount"])
 
 	for resource_id in refinedResources.keys():
-		emit_signal("resource_changed", resource_id, refinedResources[resource_id])
+		emit_signal("resource_changed", resource_id, refinedResources[resource_id]["amount"])
 
 	# Notify structure HUDs
 	for structure_id in structures.keys():
