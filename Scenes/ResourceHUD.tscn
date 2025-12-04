@@ -55,6 +55,22 @@ theme_override_font_sizes/normal_font_size = 32
 text = "Tin Ore: X"
 horizontal_alignment = 2
 
+[node name="CopperLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Copper Bars: X"
+horizontal_alignment = 2
+
+[node name="TinLabel" type="RichTextLabel" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Tin Bars: X"
+horizontal_alignment = 2
+
 [node name="DaeDroneLabel" type="RichTextLabel" parent="."]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)

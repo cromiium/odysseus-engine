@@ -7,8 +7,6 @@ extends Button
 @onready var timer:Timer = $Timer;
 @onready var cooldown_overlay: ColorRect = $CooldownOverlay
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.pressed.connect(_on_pressed)
 	timer.timeout.connect(_on_cooldown_over)
@@ -21,7 +19,9 @@ func _ready() -> void:
 func _on_pressed():
 	if disabled:
 		return
-	self._increment()
+	var started := GameManager.try_refine_resource(resource_id, "furnace", increment)
+	if !started:
+		return
 	disabled = true
 	modulate = Color(0.6, 0.6, 0.6, 1.0)
 	cooldown_overlay.visible = true
@@ -40,11 +40,9 @@ func _process(delta: float) -> void:
 
 		cooldown_overlay.size = Vector2(width, size.y)
 		cooldown_overlay.position = Vector2(size.x - width, 0)
-	
-func _increment() -> void:
-	GameManager.add_resource(resource_id, increment)
 
 func _on_cooldown_over() -> void:
+	GameManager.finish_refine_resource(resource_id, increment)
 	disabled = false
 	modulate = Color(1, 1, 1, 1)
 	cooldown_overlay.visible = false

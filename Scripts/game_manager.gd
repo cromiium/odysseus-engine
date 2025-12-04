@@ -1,5 +1,10 @@
 extends Node
 
+func _ready() -> void:
+	load_game()
+
+const SAVE_PATH:String = "user://save.json"
+
 var unlocks := {
 	"drones" : false
 }
@@ -8,14 +13,12 @@ var rawResources := {
 	"wood": 0,
 	"stone": 0,
 	"coal": 0,
-	"copper": 0,
-	"tin": 0,
+	"copper_ore": 0,
+	"tin_ore": 0,
 }
 
 var refinedResources:= {
-	"wood": 0,
-	"stone": 0,
-	"coal": 0,
+	"charcoal": 0,
 	"copper": 0,
 	"tin": 0,
 }
@@ -54,14 +57,14 @@ var structure_recipes:= {
 var resource_recipes:= {
 	"copper": {
 		"raw":{
-			"copper": 2,
+			"copper_ore": 2,
 			"coal": 1
 		},
 		"refined":{}
 		},
 	"tin": {
 		"raw":{
-			"tin": 2,
+			"tin_ore": 2,
 			"coal": 1
 		},
 		"refined":{}
@@ -205,3 +208,78 @@ func unlock_feature(feature: String) -> void:
 
 	unlocks[feature] = true
 	emit_signal("unlock_changed", feature, true)
+	
+func get_save_data() -> Dictionary:
+	return {
+		"unlocks": unlocks,
+		"rawResources": rawResources,
+		"refinedResources": refinedResources,
+		"structures": structures,
+		# If you add more systems (tech tree, player stats, etc),
+		# just add them here.
+	}
+func save_game() -> void:
+	print("Saving please do not exit...")
+	print("Gathering Data")
+	var data := get_save_data()
+	var json := JSON.stringify(data)
+	print("Stringified data")
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_warning("Failed to open save file for writing at: %s" % SAVE_PATH)
+		return
+
+	file.store_string(json)
+	file.close()
+	print("Game saved to: ", SAVE_PATH)
+
+func load_game() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		print("No save file found, starting new game.")
+		return
+
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		push_warning("Failed to open save file for reading at: %s" % SAVE_PATH)
+		return
+
+	var content := file.get_as_text()
+	file.close()
+
+	var result = JSON.parse_string(content)
+	if typeof(result) != TYPE_DICTIONARY:
+		push_warning("Save file is corrupted or invalid JSON.")
+		return
+
+	var data: Dictionary = result
+
+	# Safely restore each section if it exists
+	if data.has("unlocks"):
+		unlocks = data["unlocks"]
+	if data.has("rawResources"):
+		rawResources = data["rawResources"]
+	if data.has("refinedResources"):
+		refinedResources = data["refinedResources"]
+	if data.has("structures"):
+		structures = data["structures"]
+
+	print("Game loaded from: ", SAVE_PATH)
+
+	# After loading, notify UI so HUD updates
+	_notify_all_changed()
+
+func _notify_all_changed() -> void:
+	# Notify resource HUDs
+	for resource_id in rawResources.keys():
+		emit_signal("resource_changed", resource_id, rawResources[resource_id])
+
+	for resource_id in refinedResources.keys():
+		emit_signal("resource_changed", resource_id, refinedResources[resource_id])
+
+	# Notify structure HUDs
+	for structure_id in structures.keys():
+		emit_signal("structure_changed", structure_id, structures[structure_id])
+
+	# Notify unlock listeners
+	for unlock_key in unlocks.keys():
+		emit_signal("unlock_changed", unlock_key, unlocks[unlock_key])

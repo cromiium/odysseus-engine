@@ -1,10 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://cj8r0wh875rji"]
+[gd_scene load_steps=5 format=3 uid="uid://cn0po43lpyn12"]
 
 [ext_resource type="PackedScene" uid="uid://dbvhwbgappma5" path="res://Scenes/ResourceRow.tscn" id="2_8gbba"]
 [ext_resource type="PackedScene" uid="uid://c5725n7tt23yt" path="res://Scenes/ResourceHUD.tscn" id="2_jjvhh"]
 [ext_resource type="Script" uid="uid://bdbxq5kweia2v" path="res://Scripts/menu_button.gd" id="3_8gbba"]
 
+[sub_resource type="GDScript" id="GDScript_8gbba"]
+script/source = "extends Node2D
+
+
+func _ready() -> void:
+	GameManager.load_game()
+"
+
 [node name="main" type="Node2D"]
+script = SubResource("GDScript_8gbba")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -29,35 +38,35 @@ layout_mode = 2
 resource_id = "wood"
 increment = 1
 cooldown = 0.25
-button_text = "Wood"
+button_text = "Oak Forest"
 
-[node name="WoodRow2" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+[node name="StoneRow" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
 layout_mode = 2
 resource_id = "stone"
 increment = 1
 cooldown = 0.5
-button_text = "Stone"
+button_text = "Stone Quarry"
 
-[node name="WoodRow3" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+[node name="CoalRow" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
 layout_mode = 2
 resource_id = "coal"
 increment = 1
 cooldown = 1.0
-button_text = "Coal"
+button_text = "Coal Mine"
 
-[node name="WoodRow4" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+[node name="CopperRow" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
 layout_mode = 2
-resource_id = "copper"
+resource_id = "copper_ore"
 increment = 1
 cooldown = 1.0
-button_text = "Copper"
+button_text = "Copper Mine"
 
-[node name="WoodRow5" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
+[node name="TinRow" parent="CanvasLayer/VBoxContainer/ResourceButtonContainer" instance=ExtResource("2_8gbba")]
 layout_mode = 2
-resource_id = "tin"
+resource_id = "tin_ore"
 increment = 1
 cooldown = 1.0
-button_text = "Tin"
+button_text = "Tin Mine"
 
 [node name="MenuButtonContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
 layout_mode = 2

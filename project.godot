@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Odysseus Engine"
-run/main_scene="uid://cj8r0wh875rji"
+run/main_scene="uid://cn0po43lpyn12"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://Assets/icon.svg"
 

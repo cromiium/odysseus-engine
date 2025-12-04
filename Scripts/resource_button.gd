@@ -21,7 +21,6 @@ func _ready() -> void:
 func _on_pressed():
 	if disabled:
 		return
-	self._increment()
 	disabled = true
 	modulate = Color(0.6, 0.6, 0.6, 1.0)
 	cooldown_overlay.visible = true
@@ -41,10 +40,8 @@ func _process(delta: float) -> void:
 		cooldown_overlay.size = Vector2(width, size.y)
 		cooldown_overlay.position = Vector2(size.x - width, 0)
 	
-func _increment() -> void:
-	GameManager.add_resource(resource_id, increment)
-
 func _on_cooldown_over() -> void:
+	GameManager.add_resource(resource_id, increment)
 	disabled = false
 	modulate = Color(1, 1, 1, 1)
 	cooldown_overlay.visible = false

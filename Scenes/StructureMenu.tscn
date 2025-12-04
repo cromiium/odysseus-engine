@@ -1,15 +1,14 @@
 [gd_scene load_steps=7 format=3 uid="uid://cg718f4jtw52"]
 
 [ext_resource type="Script" uid="uid://bdbxq5kweia2v" path="res://Scripts/menu_button.gd" id="1_k1aiq"]
-[ext_resource type="Script" uid="uid://b8o7psph7lone" path="res://Scripts/structures.gd" id="1_tpc7l"]
 [ext_resource type="PackedScene" uid="uid://c5725n7tt23yt" path="res://Scenes/ResourceHUD.tscn" id="2_ne8i6"]
+[ext_resource type="PackedScene" uid="uid://nk0kj6umjs3u" path="res://Scenes/StructureRow.tscn" id="3_2afrb"]
 [ext_resource type="Script" uid="uid://cmkwvjmqt1fuc" path="res://Scripts/structure_button.gd" id="3_ne8i6"]
 [ext_resource type="PackedScene" uid="uid://c4pe2t664w412" path="res://Scenes/FurnaceRow.tscn" id="4_4n4it"]
 
 [sub_resource type="Theme" id="Theme_4n4it"]
 
 [node name="StructureMenu" type="Node2D"]
-script = ExtResource("1_tpc7l")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -28,6 +27,13 @@ layout_mode = 2
 [node name="StructureButtonContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 10
+
+[node name="StructureRow" parent="CanvasLayer/VBoxContainer/StructureButtonContainer" instance=ExtResource("3_2afrb")]
+layout_mode = 2
+structure_id = "daedalus_drone"
+increment = 1
+cooldown = 1.0
+button_text = "Daedalus Drone"
 
 [node name="DaedalusDroneButton" type="Button" parent="CanvasLayer/VBoxContainer/StructureButtonContainer"]
 unique_name_in_owner = true

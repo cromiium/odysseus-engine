@@ -24,6 +24,7 @@ script = ExtResource("1_v1aeq")
 increment = 1
 
 [node name="Timer" type="Timer" parent="ResourceButton"]
+one_shot = true
 
 [node name="CooldownOverlay" type="ColorRect" parent="ResourceButton"]
 visible = false
